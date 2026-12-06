@@ -34,7 +34,8 @@ boot's own folder, `boot/boot`, then links to it. Offered by
 - **Bare's own modules only**: files, paths, a subprocess; nothing of the
   platform's modules, no git, no schema.
 - **Folder operations only**: a folder made, files hard linked, a copy
-  where a link is refused; a file there already left as it is, no
+  where a link is refused, a link file written (`link.json`, the
+  position's); a file there already left as it is, no
   upgrade in place (a bundle rewritten in place in the sources changes
   through its link: pinning, a change pending).
 - **The package unpacks itself**: what it does with its deployment is
