@@ -32,7 +32,8 @@ then asked to unpack itself there through its program entry. Offered by
   platform's modules, no git, no schema.
 - **Folder operations only**: a folder made, files hard linked, a copy
   where a link is refused; a file there already left as it is, no
-  upgrade in place.
+  upgrade in place (a bundle rewritten in place in the sources changes
+  through its link: pinning, a change pending).
 - **The package unpacks itself**: what it does with its deployment is
   the package's; the boot waits for its deploy to exit.
 - **No runtime of its own**: a program, run and ended; deployed again,

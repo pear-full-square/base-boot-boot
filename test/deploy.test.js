@@ -171,7 +171,7 @@ test('an entry without run: failed at entry, nothing made', async (t) => {
 test('a bad name or package: failed at arguments, nothing made', async (t) => {
   const work = workWith({ [PKG]: { bundle: standIn() } })
   try {
-    for (const args of [['a/b', PKG], ['..', PKG], ['', PKG], ['a', 'one'], ['a', 'org/..'], ['a'], ['a', PKG, '--other']]) {
+    for (const args of [['a/b', PKG], ['..', PKG], ['.git', PKG], ['', PKG], ['a', 'one'], ['a', 'org/..'], ['a'], ['a', PKG, '--other']]) {
       const r = await boot([...args, `--work=${work}`])
       t.is(r.code, 1, `${args.join(' ')}: exit 1`)
       t.ok(r.err.at(-1).startsWith('Failed at arguments: '), `${args.join(' ')}: failed at arguments`)

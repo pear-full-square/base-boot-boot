@@ -12,8 +12,11 @@ export const STEPS = ['arguments', 'work folder', 'sources', 'entry', 'folder', 
 // when it is not closed (a process it started may hold it open), in ms.
 const DRAIN = 200
 
-// One segment of a name: not empty, not . or .., no /.
+// One segment: not empty, not . or .., no /.
 const segment = s => s !== '' && s !== '.' && s !== '..' && !s.includes('/')
+// A named OS's name: one segment, not hidden (no leading .: boot/.git would
+// make the namespace's folder an mrepo's).
+const named = s => segment(s) && !s.startsWith('.')
 const shown = s => s === '' ? '(empty)' : s
 
 // The arguments: <name> <org>/<package> [--work=<folder>], the work folder
@@ -28,7 +31,7 @@ function parse (args) {
   }
   if (given.length !== 2 || work.length > 1) throw new Error(`<name> <org>/<package> [--work=<folder>], not: ${args.join(' ') || '(nothing)'}`)
   const [name, pkg] = given
-  if (!segment(name)) throw new Error(`not a name: ${shown(name)} (one segment: not empty, not . or .., no /)`)
+  if (!named(name)) throw new Error(`not a name: ${shown(name)} (one segment: not empty, not starting with ., no /)`)
   const parts = pkg.split('/')
   if (parts.length !== 2 || !parts.every(segment)) throw new Error(`not a package: ${shown(pkg)} (<org>/<package>, each one segment: not empty, not . or ..)`)
   return { name, pkg, org: parts[0], work: resolve(work[0] ?? '.') }

@@ -26,8 +26,9 @@ boot/<name> from <org>/<package>, at <work>.`
 None thrown: a failure is said on `printError`, `Failed at <step>:
 <why>`, and returns `1`. The steps, in order (`STEPS`):
 
-- `arguments`: a name, one segment (not empty, not `.` or `..`, no
-  `/`); a package, `<org>/<package>`, each part held to the same;
+- `arguments`: a name, one segment (not empty, not starting with `.`,
+  no `/`); a package, `<org>/<package>`, each part one segment (not
+  empty, not `.` or `..`, no `/`);
   `--work=<folder>` the one option.
 - `work folder`: `<work>/mrepos/boot/` is an mrepo (`.git` in it).
 - `sources`: no `<org>/manifest.json` in `<work>/sources/`, the package
@@ -36,7 +37,9 @@ None thrown: a failure is said on `printError`, `Failed at <step>:
   cannot unpack itself.
 - `folder`, `placed`: a file system error, said as it is.
 - `deploy`: the package's deploy did not exit 0; the why its last line
-  with something in it on standard error, else on standard output.
+  with something in it on standard error, else on standard output. A
+  package that dies uncaught leaves a line of its stack there: saying
+  why on its last line is the package's.
 
 ## Design
 
@@ -47,7 +50,9 @@ None thrown: a failure is said on `printError`, `Failed at <step>:
 - **Placed**: `packages/<org>/<package>.bundle` and its addons at
   `packages/addons/<sha256>`, two levels up from the bundle, as a bundle
   names them; each hard linked from the sources, copied where a link is
-  refused; there already, left as it is.
+  refused; there already, left as it is. A hard link is the same file:
+  a bundle rewritten in place in the sources (`tools/package-bundle.js`)
+  changes in the deployment with it (pinning, a change pending).
 - **Its deploy**: `<bare> <placed bundle> deploy <deployment folder>`,
   run in the deployment folder; waited for by its exit, not by its
   output closing, which a process it starts may hold open: once it has
