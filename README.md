@@ -4,7 +4,8 @@ The minimal boot: a package given deployed as a named OS, by folder operations, 
 
 A program's work, run and ended: the package given is placed in a
 deployment of its own, `boot/<name>`, from the work folder's sources,
-then asked to unpack itself there through its program entry. Offered by
+then asked to unpack itself there through its `/deploy` entry; the
+boot's own folder, `boot/boot`, then links to it. Offered by
 `haiccing/base-boot-boot`, whose `run.js` calls `deploy`.
 
 ## Links
@@ -21,6 +22,8 @@ then asked to unpack itself there through its program entry. Offered by
     <org>/<package>.bundle
     addons/<sha256>
   mrepos/boot/                  the boot namespace's folder, no mrepo in it
+    boot/                       the boot's own folder, boot/boot: no mrepo, no git
+      <name>/link.json          a position: { "uri": "boot/<name>" }
     <name>/packages/            a named OS's deployment, boot/<name>
       <org>/<package>.bundle    hard linked from the sources
       addons/<sha256>           its addons, hard linked from the sources
@@ -36,6 +39,9 @@ then asked to unpack itself there through its program entry. Offered by
   through its link: pinning, a change pending).
 - **The package unpacks itself**: what it does with its deployment is
   the package's; the boot waits for its deploy to exit.
+- **Reached through `boot/boot`**: a position a deployment, made once its
+  deploy has passed, its link naming where it leads; nothing reads it
+  yet.
 - **No runtime of its own**: a program, run and ended; deployed again,
   the same steps.
 
