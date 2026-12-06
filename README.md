@@ -1,4 +1,4 @@
-# boot-base-boot
+# base-boot-boot
 
 The minimal boot: a package given deployed as a named OS, by folder operations, unpacked by the package itself.
 

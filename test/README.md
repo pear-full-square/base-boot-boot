@@ -1,6 +1,6 @@
 # test/
 
-The tests of boot-base-boot, a section per file, each test by its name.
+The tests of base-boot-boot, a section per file, each test by its name.
 
 ## `deploy.test.js`
 
