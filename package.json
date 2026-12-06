@@ -1,0 +1,14 @@
+{
+  "name": "boot-base-boot",
+  "version": "0.1.0",
+  "description": "Module: the minimal boot, a package given deployed as a named OS, placed by folder operations and unpacked by its own deploy.",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "brittle-bare test/*.test.js"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "brittle": "4.5.0"
+  }
+}
