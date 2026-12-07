@@ -41,8 +41,7 @@ boot's own folder, `boot/boot`, then links to it. Offered by
 - **The package unpacks itself**: what it does with its deployment is
   the package's; the boot waits for its deploy to exit.
 - **Reached through `boot/boot`**: a position a deployment, made once its
-  deploy has passed, its link naming where it leads; nothing reads it
-  yet.
+  deploy has passed, its link naming where it leads.
 - **No runtime of its own**: a program, run and ended; deployed again,
   the same steps.
 
