@@ -53,7 +53,8 @@ None thrown: a failure is said on `printError`, `Failed at <step>:
   `packages/addons/<sha256>`, two levels up from the bundle, as a bundle
   names them; each hard linked from the sources, copied where a link is
   refused; there already, left as it is. A hard link is the same file:
-  a bundle rewritten in place in the sources (`tools/package-bundle.js`)
+  a bundle rewritten in place in the sources (`base-package-builder`'s
+  `package-bundle.js`)
   changes in the deployment with it (pinning, a change pending).
 - **Its deploy**: `<bare> <placed bundle> /deploy <deployment folder>`,
   run in the deployment folder; waited for by its exit, not by its
